@@ -18,6 +18,7 @@ final class ResourceType {
 	public const POST   = 'post';
 	public const PAGE   = 'page';
 	public const USER   = 'user';
+	public const ROLE   = 'role';
 	public const TERM   = 'term';
 	public const PLUGIN = 'plugin';
 	public const THEME  = 'theme';

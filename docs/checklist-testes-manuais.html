@@ -166,7 +166,9 @@ const SECTIONS = [
     "Termo de taxonomia customizada → sem evento."
   ]},
   { title: "3. Usuários e Autenticação", items: [
-    "Criar usuário → user.created.",
+    "Criar usuário Administrator → user.created.",
+    "Criar usuário Subscriber → user.created.",
+    "Criar usuário com role customizada → user.created.",
     "Editar email → user.updated (diff email).",
     "Editar nome de exibição → diff display_name.",
     "Editar URL do site → diff url.",
@@ -175,6 +177,14 @@ const SECTIONS = [
     "Login → user.login.",
     "Logout → user.logout.",
     "Login com senha errada → user.login_failed (ator system)."
+  ]},
+  { title: "3.1 Roles (padrão e customizadas)", items: [
+    "Criar role customizada → role.created.",
+    "Editar nome da role → role.updated (diff name).",
+    "Conceder capability → role.updated (capability:xxx).",
+    "Revogar capability → role.updated (capability:xxx).",
+    "Editar capability de role padrão → role.updated.",
+    "Excluir role customizada → role.deleted."
   ]},
   { title: "4. Sistema (plugins, temas, core)", items: [
     "Ativar plugin → plugin.activated.",

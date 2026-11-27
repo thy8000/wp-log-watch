@@ -39,6 +39,10 @@ final class EventType {
 	public const USER_LOGIN_FAILED = 'user.login_failed';
 	public const USER_ROLE_CHANGED = 'user.role_changed';
 
+	public const ROLE_CREATED = 'role.created';
+	public const ROLE_UPDATED = 'role.updated';
+	public const ROLE_DELETED = 'role.deleted';
+
 	public const PLUGIN_ACTIVATED   = 'plugin.activated';
 	public const PLUGIN_DEACTIVATED = 'plugin.deactivated';
 	public const PLUGIN_INSTALLED   = 'plugin.installed';

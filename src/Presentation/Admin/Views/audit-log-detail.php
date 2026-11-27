@@ -90,6 +90,14 @@ $listUrl = admin_url( 'admin.php?page=wp-log-watch' );
 			return '—';
 		}
 
+		if ( is_bool( $value ) ) {
+			return $value ? __( 'Granted', 'wp-log-watch' ) : __( 'Not granted', 'wp-log-watch' );
+		}
+
+		if ( is_array( $value ) ) {
+			return (string) wp_json_encode( $value );
+		}
+
 		if ( $field === 'author' ) {
 			$userId = (int) $value;
 			$user   = get_userdata( $userId );

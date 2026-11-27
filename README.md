@@ -37,6 +37,8 @@ The Domain layer never calls WordPress functions such as `get_current_user_id()`
   (category/tag) changes and a curated allowlist of post meta.
 - **Users** — creation, profile updates, deletion, login, logout, failed
   logins and role changes.
+- **Roles** — creation, capability edits and deletion of role definitions,
+  including the built-in roles and custom roles.
 - **System** — plugin activation/deactivation/install/update/removal, theme
   switches, WordPress core updates.
 - **Security** — failed login attempts, privilege changes and the origin

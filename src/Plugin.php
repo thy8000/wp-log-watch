@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace WPLogWatch;
 
 use WPLogWatch\Application\Contracts\ClockInterface;
+use WPLogWatch\Application\Services\RoleChangeDetector;
 use WPLogWatch\Application\Services\SensitiveDataFilter;
 use WPLogWatch\Application\UseCases\DeleteExpiredAuditLogs;
 use WPLogWatch\Application\UseCases\ExportAuditLogs;
@@ -25,6 +26,7 @@ use WPLogWatch\Infrastructure\WordPress\Hooks\PluginHooks;
 use WPLogWatch\Infrastructure\WordPress\Hooks\PostHooks;
 use WPLogWatch\Infrastructure\WordPress\Hooks\PostMetaHooks;
 use WPLogWatch\Infrastructure\WordPress\Hooks\RegistrationHooks;
+use WPLogWatch\Infrastructure\WordPress\Hooks\RoleHooks;
 use WPLogWatch\Infrastructure\WordPress\Hooks\TermHooks;
 use WPLogWatch\Infrastructure\WordPress\Hooks\ThemeHooks;
 use WPLogWatch\Infrastructure\WordPress\Hooks\UserHooks;
@@ -82,6 +84,7 @@ final class Plugin {
 		$c->set( WordPressUserProvider::class, new WordPressUserProvider() );
 		$c->set( RequestContext::class, new RequestContext() );
 		$c->set( SensitiveDataFilter::class, new SensitiveDataFilter() );
+		$c->set( RoleChangeDetector::class, new RoleChangeDetector() );
 		$c->set( RetentionSettings::class, new RetentionSettings() );
 		$c->set( ErrorLogger::class, new ErrorLogger() );
 		$c->set( AuditLogRepositoryInterface::class, new WordPressAuditLogRepository() );
@@ -144,6 +147,16 @@ final class Plugin {
 		$c->factory( ThemeHooks::class, static fn (): ThemeHooks => $hookFactory( ThemeHooks::class ) );
 		$c->factory( PostMetaHooks::class, static fn (): PostMetaHooks => $hookFactory( PostMetaHooks::class ) );
 		$c->factory( RegistrationHooks::class, static fn (): RegistrationHooks => $hookFactory( RegistrationHooks::class ) );
+		$c->factory(
+			RoleHooks::class,
+			static fn (): RoleHooks => new RoleHooks(
+				$c->get( RecordAuditEvent::class ),
+				$c->get( WordPressUserProvider::class ),
+				$c->get( RequestContext::class ),
+				$c->get( ErrorLogger::class ),
+				$c->get( RoleChangeDetector::class ),
+			)
+		);
 	}
 
 	private function wireCron( Container $c ): void {
@@ -200,6 +213,7 @@ final class Plugin {
 			ThemeHooks::class,
 			PostMetaHooks::class,
 			RegistrationHooks::class,
+			RoleHooks::class,
 		) as $hookClass ) {
 			$this->container->get( $hookClass )->register();
 		}
