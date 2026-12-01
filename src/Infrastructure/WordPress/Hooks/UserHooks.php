@@ -163,6 +163,8 @@ final class UserHooks extends AbstractHook {
 				'login'     => $login,
 				'role'      => $role,
 				'old_roles' => $oldRoles,
+				'before'    => array( 'role' => implode( ', ', $oldRoles ) ),
+				'after'     => array( 'role' => $role ),
 			),
 		);
 	}
