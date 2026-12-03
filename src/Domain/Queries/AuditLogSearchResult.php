@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\Queries;
+namespace ThunayAuditTrailMonitor\Domain\Queries;
 
-use WPLogWatch\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
 
 /**
  * A page of audit log results together with the total number of matches.

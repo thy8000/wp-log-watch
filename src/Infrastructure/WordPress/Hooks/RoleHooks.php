@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
-use WPLogWatch\Application\Services\RoleChangeDetector;
-use WPLogWatch\Application\UseCases\RecordAuditEvent;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
-use WPLogWatch\Infrastructure\Logging\ErrorLogger;
-use WPLogWatch\Infrastructure\WordPress\RequestContext;
-use WPLogWatch\Infrastructure\WordPress\WordPressUserProvider;
+use ThunayAuditTrailMonitor\Application\Services\RoleChangeDetector;
+use ThunayAuditTrailMonitor\Application\UseCases\RecordAuditEvent;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Infrastructure\Logging\ErrorLogger;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\RequestContext;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\WordPressUserProvider;
 
 /**
  * Audits changes to role definitions, including the built-in WordPress roles

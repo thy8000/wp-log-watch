@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\Services;
+namespace ThunayAuditTrailMonitor\Application\Services;
 
 /**
  * Removes or masks sensitive values before an event is persisted.

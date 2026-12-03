@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Application;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Application;
 
 use DateTimeImmutable;
 use DateTimeZone;
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Application\DTOs\RecordAuditEventInput;
-use WPLogWatch\Application\DTOs\SearchAuditLogsInput;
-use WPLogWatch\Application\UseCases\RecordAuditEvent;
-use WPLogWatch\Application\UseCases\SearchAuditLogs;
-use WPLogWatch\Application\Services\SensitiveDataFilter;
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
-use WPLogWatch\Tests\Fixtures\FixedClock;
-use WPLogWatch\Tests\Fixtures\InMemoryAuditLogRepository;
+use ThunayAuditTrailMonitor\Application\DTOs\RecordAuditEventInput;
+use ThunayAuditTrailMonitor\Application\DTOs\SearchAuditLogsInput;
+use ThunayAuditTrailMonitor\Application\UseCases\RecordAuditEvent;
+use ThunayAuditTrailMonitor\Application\UseCases\SearchAuditLogs;
+use ThunayAuditTrailMonitor\Application\Services\SensitiveDataFilter;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Tests\Fixtures\FixedClock;
+use ThunayAuditTrailMonitor\Tests\Fixtures\InMemoryAuditLogRepository;
 
 final class SearchAuditLogsTest extends TestCase
 {

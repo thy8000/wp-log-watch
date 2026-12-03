@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\ValueObjects;
+namespace ThunayAuditTrailMonitor\Domain\ValueObjects;
 
-use WPLogWatch\Domain\Exceptions\InvalidResourceTypeException;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidResourceTypeException;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are developer-facing and are never rendered.
 
 /**
  * Identifies the kind of resource an audit event refers to.

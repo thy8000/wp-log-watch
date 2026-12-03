@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall handler for WP Log Watch.
+ * Uninstall handler for Thunay Audit Trail Monitor.
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -9,18 +9,18 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 global $wpdb;
 
-$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wp_log_watch_audit_logs" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}thunay_audit_trail_logs" );
 
-delete_option( 'wp_log_watch_db_version' );
-delete_option( 'wp_log_watch_retention_days' );
-delete_option( 'wp_log_watch_registered_post_types' );
-delete_option( 'wp_log_watch_registered_taxonomies' );
+delete_option( 'thunay_audit_trail_db_version' );
+delete_option( 'thunay_audit_trail_retention_days' );
+delete_option( 'thunay_audit_trail_registered_post_types' );
+delete_option( 'thunay_audit_trail_registered_taxonomies' );
 
-wp_clear_scheduled_hook( 'wp_log_watch_retention' );
+wp_clear_scheduled_hook( 'thunay_audit_trail_retention' );
 
-$administrator = get_role( 'administrator' );
+$thunay_audit_trail_administrator = get_role( 'administrator' );
 
-if ( $administrator instanceof WP_Role ) {
-	$administrator->remove_cap( 'view_wp_log_watch_logs' );
-	$administrator->remove_cap( 'manage_wp_log_watch_settings' );
+if ( $thunay_audit_trail_administrator instanceof WP_Role ) {
+	$thunay_audit_trail_administrator->remove_cap( 'view_thunay_audit_trail_logs' );
+	$thunay_audit_trail_administrator->remove_cap( 'manage_thunay_audit_trail_settings' );
 }

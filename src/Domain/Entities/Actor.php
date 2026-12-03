@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\Entities;
+namespace ThunayAuditTrailMonitor\Domain\Entities;
 
 use InvalidArgumentException;
-use WPLogWatch\Domain\ValueObjects\ActorType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ActorType;
 
 /**
  * Answers "who performed this action?".

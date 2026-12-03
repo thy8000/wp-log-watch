@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Application;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Application;
 
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Application\Services\SensitiveDataFilter;
+use ThunayAuditTrailMonitor\Application\Services\SensitiveDataFilter;
 
 final class SensitiveDataFilterTest extends TestCase
 {

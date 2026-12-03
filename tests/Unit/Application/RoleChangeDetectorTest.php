@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Application;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Application;
 
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Application\Services\RoleChangeDetector;
+use ThunayAuditTrailMonitor\Application\Services\RoleChangeDetector;
 
 final class RoleChangeDetectorTest extends TestCase
 {

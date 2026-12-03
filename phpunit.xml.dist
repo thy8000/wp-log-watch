@@ -7,7 +7,7 @@
          failOnWarning="true"
          failOnRisky="true">
     <testsuites>
-        <testsuite name="WP Log Watch Unit">
+        <testsuite name="Thunay Audit Trail Monitor Unit">
             <directory>tests/Unit</directory>
         </testsuite>
     </testsuites>

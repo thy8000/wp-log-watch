@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
 use WP_Term;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * Audits taxonomy term changes (all taxonomies by default).
@@ -105,6 +105,6 @@ final class TermHooks extends AbstractHook {
 		 * @param bool   $audited  Whether to audit this taxonomy. Default true.
 		 * @param string $taxonomy The taxonomy name.
 		 */
-		return (bool) apply_filters( 'wp_log_watch_audit_taxonomy', true, $taxonomy );
+		return (bool) apply_filters( 'thunay_audit_trail_taxonomy', true, $taxonomy );
 	}
 }

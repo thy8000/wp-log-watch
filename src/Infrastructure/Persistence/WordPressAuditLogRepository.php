@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\Persistence;
+namespace ThunayAuditTrailMonitor\Infrastructure\Persistence;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\Queries\AuditLogCriteria;
-use WPLogWatch\Domain\Queries\AuditLogSearchResult;
-use WPLogWatch\Domain\ValueObjects\ActorType;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
-use WPLogWatch\Infrastructure\Persistence\Database\AuditTableSchema;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogCriteria;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogSearchResult;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ActorType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Infrastructure\Persistence\Database\AuditTableSchema;
 
 /**
  * MySQL adapter for the audit log repository, backed by $wpdb.

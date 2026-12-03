@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
 use WP_User;
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\ValueObjects\ActorType;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ActorType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * Audits user lifecycle and authentication events.

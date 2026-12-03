@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\Contracts;
+namespace ThunayAuditTrailMonitor\Domain\Contracts;
 
 use DateTimeImmutable;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\Queries\AuditLogCriteria;
-use WPLogWatch\Domain\Queries\AuditLogSearchResult;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogCriteria;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogSearchResult;
 
 /**
  * Persistence port for audit logs. The domain knows nothing about the storage

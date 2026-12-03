@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
 use WP_Post;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * Audits post meta changes for an explicit allowlist of keys.
@@ -86,7 +86,7 @@ final class PostMetaHooks extends AbstractHook {
 
 	private function isAuditedKey( string $key ): bool {
 		/** @var string[] $allowed */
-		$allowed = apply_filters( 'wp_log_watch_audited_meta_keys', self::DEFAULT_AUDITED_KEYS );
+		$allowed = apply_filters( 'thunay_audit_trail_meta_keys', self::DEFAULT_AUDITED_KEYS );
 
 		return in_array( $key, $allowed, true );
 	}

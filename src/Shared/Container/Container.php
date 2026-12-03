@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Shared\Container;
+namespace ThunayAuditTrailMonitor\Shared\Container;
 
 use RuntimeException;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are developer-facing and are never rendered.
 
 /**
  * A minimal service container.

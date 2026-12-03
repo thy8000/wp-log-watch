@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\DTOs;
+namespace ThunayAuditTrailMonitor\Application\DTOs;
 
 /**
  * The result of an export: the serialized content plus download metadata.

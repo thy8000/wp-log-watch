@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Domain;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Domain;
 
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Domain\Exceptions\InvalidEventTypeException;
-use WPLogWatch\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidEventTypeException;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
 
 final class EventTypeTest extends TestCase
 {

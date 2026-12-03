@@ -1,7 +1,7 @@
 (function () {
 	'use strict';
 
-	var form = document.querySelector('.wp-log-watch__filters');
+	var form = document.querySelector('.thunay-audit-trail-monitor__filters');
 
 	if (!form) {
 		return;

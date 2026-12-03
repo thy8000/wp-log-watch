@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * Detects the registration/removal of custom post types and taxonomies.
@@ -17,9 +17,9 @@ use WPLogWatch\Domain\ValueObjects\ResourceType;
  */
 final class RegistrationHooks extends AbstractHook {
 
-	private const OPTION_POST_TYPES = 'wp_log_watch_registered_post_types';
+	private const OPTION_POST_TYPES = 'thunay_audit_trail_registered_post_types';
 
-	private const OPTION_TAXONOMIES = 'wp_log_watch_registered_taxonomies';
+	private const OPTION_TAXONOMIES = 'thunay_audit_trail_registered_taxonomies';
 
 	public function register(): void {
 		add_action( 'wp_loaded', array( $this, 'detectChanges' ), 999 );

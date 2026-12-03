@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use WPLogWatch\Application\Contracts\ClockInterface;
+use ThunayAuditTrailMonitor\Application\Contracts\ClockInterface;
 
 /**
  * Clock backed by WordPress UTC time.

@@ -2,24 +2,26 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Presentation\Admin\Controllers;
+namespace ThunayAuditTrailMonitor\Presentation\Admin\Controllers;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use WPLogWatch\Application\DTOs\ExportAuditLogsInput;
-use WPLogWatch\Application\DTOs\SearchAuditLogsInput;
-use WPLogWatch\Application\UseCases\ExportAuditLogs;
-use WPLogWatch\Application\UseCases\GetAuditLog;
-use WPLogWatch\Application\UseCases\SearchAuditLogs;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
-use WPLogWatch\Infrastructure\WordPress\Capabilities;
+use ThunayAuditTrailMonitor\Application\DTOs\ExportAuditLogsInput;
+use ThunayAuditTrailMonitor\Application\DTOs\SearchAuditLogsInput;
+use ThunayAuditTrailMonitor\Application\UseCases\ExportAuditLogs;
+use ThunayAuditTrailMonitor\Application\UseCases\GetAuditLog;
+use ThunayAuditTrailMonitor\Application\UseCases\SearchAuditLogs;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Capabilities;
 
 /**
  * Handles the audit log admin screen: listing, filtering, detail and export.
  */
 final class AuditLogController {
+
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Filters are read-only; the export action verifies its nonce in handleExport().
 
 	private const PER_PAGE = 50;
 
@@ -32,7 +34,7 @@ final class AuditLogController {
 
 	public function render(): void {
 		if ( ! current_user_can( Capabilities::VIEW_LOGS ) ) {
-			wp_die( esc_html__( 'You are not allowed to view the audit log.', 'wp-log-watch' ) );
+			wp_die( esc_html__( 'You are not allowed to view the audit log.', 'thunay-audit-trail-monitor' ) );
 		}
 
 		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : 'list';
@@ -70,7 +72,7 @@ final class AuditLogController {
 		$log = $this->getAuditLog->execute( $id );
 
 		if ( $log === null ) {
-			wp_die( esc_html__( 'Audit log entry not found.', 'wp-log-watch' ) );
+			wp_die( esc_html__( 'Audit log entry not found.', 'thunay-audit-trail-monitor' ) );
 		}
 
 		include __DIR__ . '/../Views/audit-log-detail.php';
@@ -78,10 +80,10 @@ final class AuditLogController {
 
 	private function handleExport(): void {
 		if ( ! current_user_can( Capabilities::VIEW_LOGS ) ) {
-			wp_die( esc_html__( 'You are not allowed to export the audit log.', 'wp-log-watch' ) );
+			wp_die( esc_html__( 'You are not allowed to export the audit log.', 'thunay-audit-trail-monitor' ) );
 		}
 
-		check_admin_referer( 'wp_log_watch_export', '_wpnonce' );
+		check_admin_referer( 'thunay_audit_trail_export', '_wpnonce' );
 
 		$format = isset( $_GET['format'] ) && $_GET['format'] === 'json'
 			? ExportAuditLogsInput::FORMAT_JSON
@@ -239,42 +241,42 @@ final class AuditLogController {
 	 */
 	private function eventTypeOptions(): array {
 		return array(
-			EventType::POST_CREATED                  => __( 'Post created', 'wp-log-watch' ),
-			EventType::POST_UPDATED                  => __( 'Post updated', 'wp-log-watch' ),
-			EventType::POST_PUBLISHED                => __( 'Post published', 'wp-log-watch' ),
-			EventType::POST_DRAFTED                  => __( 'Post unpublished', 'wp-log-watch' ),
-			EventType::POST_TRASHED                  => __( 'Post trashed', 'wp-log-watch' ),
-			EventType::POST_RESTORED                 => __( 'Post restored', 'wp-log-watch' ),
-			EventType::POST_DELETED                  => __( 'Post deleted', 'wp-log-watch' ),
-			EventType::POST_META_ADDED               => __( 'Post meta added', 'wp-log-watch' ),
-			EventType::POST_META_UPDATED             => __( 'Post meta updated', 'wp-log-watch' ),
-			EventType::POST_META_DELETED             => __( 'Post meta deleted', 'wp-log-watch' ),
-			EventType::TERM_CREATED                  => __( 'Term created', 'wp-log-watch' ),
-			EventType::TERM_UPDATED                  => __( 'Term updated', 'wp-log-watch' ),
-			EventType::TERM_DELETED                  => __( 'Term deleted', 'wp-log-watch' ),
-			EventType::USER_CREATED                  => __( 'User created', 'wp-log-watch' ),
-			EventType::USER_UPDATED                  => __( 'User updated', 'wp-log-watch' ),
-			EventType::USER_DELETED                  => __( 'User deleted', 'wp-log-watch' ),
-			EventType::USER_LOGIN                    => __( 'User login', 'wp-log-watch' ),
-			EventType::USER_LOGOUT                   => __( 'User logout', 'wp-log-watch' ),
-			EventType::USER_LOGIN_FAILED             => __( 'Login failed', 'wp-log-watch' ),
-			EventType::USER_ROLE_CHANGED             => __( 'User role changed', 'wp-log-watch' ),
-			EventType::ROLE_CREATED                  => __( 'Role created', 'wp-log-watch' ),
-			EventType::ROLE_UPDATED                  => __( 'Role updated', 'wp-log-watch' ),
-			EventType::ROLE_DELETED                  => __( 'Role deleted', 'wp-log-watch' ),
-			EventType::PLUGIN_ACTIVATED              => __( 'Plugin activated', 'wp-log-watch' ),
-			EventType::PLUGIN_DEACTIVATED            => __( 'Plugin deactivated', 'wp-log-watch' ),
-			EventType::PLUGIN_INSTALLED              => __( 'Plugin installed', 'wp-log-watch' ),
-			EventType::PLUGIN_UPDATED                => __( 'Plugin updated', 'wp-log-watch' ),
-			EventType::PLUGIN_DELETED                => __( 'Plugin deleted', 'wp-log-watch' ),
-			EventType::THEME_ACTIVATED               => __( 'Theme activated', 'wp-log-watch' ),
-			EventType::THEME_INSTALLED               => __( 'Theme installed', 'wp-log-watch' ),
-			EventType::THEME_UPDATED                 => __( 'Theme updated', 'wp-log-watch' ),
-			EventType::SYSTEM_CORE_UPDATED           => __( 'WordPress updated', 'wp-log-watch' ),
-			EventType::SYSTEM_POST_TYPE_REGISTERED   => __( 'Custom post type registered', 'wp-log-watch' ),
-			EventType::SYSTEM_POST_TYPE_UNREGISTERED => __( 'Custom post type unregistered', 'wp-log-watch' ),
-			EventType::SYSTEM_TAXONOMY_REGISTERED    => __( 'Custom taxonomy registered', 'wp-log-watch' ),
-			EventType::SYSTEM_TAXONOMY_UNREGISTERED  => __( 'Custom taxonomy unregistered', 'wp-log-watch' ),
+			EventType::POST_CREATED                  => __( 'Post created', 'thunay-audit-trail-monitor' ),
+			EventType::POST_UPDATED                  => __( 'Post updated', 'thunay-audit-trail-monitor' ),
+			EventType::POST_PUBLISHED                => __( 'Post published', 'thunay-audit-trail-monitor' ),
+			EventType::POST_DRAFTED                  => __( 'Post unpublished', 'thunay-audit-trail-monitor' ),
+			EventType::POST_TRASHED                  => __( 'Post trashed', 'thunay-audit-trail-monitor' ),
+			EventType::POST_RESTORED                 => __( 'Post restored', 'thunay-audit-trail-monitor' ),
+			EventType::POST_DELETED                  => __( 'Post deleted', 'thunay-audit-trail-monitor' ),
+			EventType::POST_META_ADDED               => __( 'Post meta added', 'thunay-audit-trail-monitor' ),
+			EventType::POST_META_UPDATED             => __( 'Post meta updated', 'thunay-audit-trail-monitor' ),
+			EventType::POST_META_DELETED             => __( 'Post meta deleted', 'thunay-audit-trail-monitor' ),
+			EventType::TERM_CREATED                  => __( 'Term created', 'thunay-audit-trail-monitor' ),
+			EventType::TERM_UPDATED                  => __( 'Term updated', 'thunay-audit-trail-monitor' ),
+			EventType::TERM_DELETED                  => __( 'Term deleted', 'thunay-audit-trail-monitor' ),
+			EventType::USER_CREATED                  => __( 'User created', 'thunay-audit-trail-monitor' ),
+			EventType::USER_UPDATED                  => __( 'User updated', 'thunay-audit-trail-monitor' ),
+			EventType::USER_DELETED                  => __( 'User deleted', 'thunay-audit-trail-monitor' ),
+			EventType::USER_LOGIN                    => __( 'User login', 'thunay-audit-trail-monitor' ),
+			EventType::USER_LOGOUT                   => __( 'User logout', 'thunay-audit-trail-monitor' ),
+			EventType::USER_LOGIN_FAILED             => __( 'Login failed', 'thunay-audit-trail-monitor' ),
+			EventType::USER_ROLE_CHANGED             => __( 'User role changed', 'thunay-audit-trail-monitor' ),
+			EventType::ROLE_CREATED                  => __( 'Role created', 'thunay-audit-trail-monitor' ),
+			EventType::ROLE_UPDATED                  => __( 'Role updated', 'thunay-audit-trail-monitor' ),
+			EventType::ROLE_DELETED                  => __( 'Role deleted', 'thunay-audit-trail-monitor' ),
+			EventType::PLUGIN_ACTIVATED              => __( 'Plugin activated', 'thunay-audit-trail-monitor' ),
+			EventType::PLUGIN_DEACTIVATED            => __( 'Plugin deactivated', 'thunay-audit-trail-monitor' ),
+			EventType::PLUGIN_INSTALLED              => __( 'Plugin installed', 'thunay-audit-trail-monitor' ),
+			EventType::PLUGIN_UPDATED                => __( 'Plugin updated', 'thunay-audit-trail-monitor' ),
+			EventType::PLUGIN_DELETED                => __( 'Plugin deleted', 'thunay-audit-trail-monitor' ),
+			EventType::THEME_ACTIVATED               => __( 'Theme activated', 'thunay-audit-trail-monitor' ),
+			EventType::THEME_INSTALLED               => __( 'Theme installed', 'thunay-audit-trail-monitor' ),
+			EventType::THEME_UPDATED                 => __( 'Theme updated', 'thunay-audit-trail-monitor' ),
+			EventType::SYSTEM_CORE_UPDATED           => __( 'WordPress updated', 'thunay-audit-trail-monitor' ),
+			EventType::SYSTEM_POST_TYPE_REGISTERED   => __( 'Custom post type registered', 'thunay-audit-trail-monitor' ),
+			EventType::SYSTEM_POST_TYPE_UNREGISTERED => __( 'Custom post type unregistered', 'thunay-audit-trail-monitor' ),
+			EventType::SYSTEM_TAXONOMY_REGISTERED    => __( 'Custom taxonomy registered', 'thunay-audit-trail-monitor' ),
+			EventType::SYSTEM_TAXONOMY_UNREGISTERED  => __( 'Custom taxonomy unregistered', 'thunay-audit-trail-monitor' ),
 		);
 	}
 
@@ -283,15 +285,15 @@ final class AuditLogController {
 	 */
 	private function resourceTypeOptions(): array {
 		return array(
-			ResourceType::POST   => __( 'Post', 'wp-log-watch' ),
-			ResourceType::PAGE   => __( 'Page', 'wp-log-watch' ),
-			ResourceType::USER   => __( 'User', 'wp-log-watch' ),
-			ResourceType::ROLE   => __( 'Role', 'wp-log-watch' ),
-			ResourceType::TERM   => __( 'Term', 'wp-log-watch' ),
-			ResourceType::PLUGIN => __( 'Plugin', 'wp-log-watch' ),
-			ResourceType::THEME  => __( 'Theme', 'wp-log-watch' ),
-			ResourceType::SITE   => __( 'Site', 'wp-log-watch' ),
-			ResourceType::SYSTEM => __( 'System', 'wp-log-watch' ),
+			ResourceType::POST   => __( 'Post', 'thunay-audit-trail-monitor' ),
+			ResourceType::PAGE   => __( 'Page', 'thunay-audit-trail-monitor' ),
+			ResourceType::USER   => __( 'User', 'thunay-audit-trail-monitor' ),
+			ResourceType::ROLE   => __( 'Role', 'thunay-audit-trail-monitor' ),
+			ResourceType::TERM   => __( 'Term', 'thunay-audit-trail-monitor' ),
+			ResourceType::PLUGIN => __( 'Plugin', 'thunay-audit-trail-monitor' ),
+			ResourceType::THEME  => __( 'Theme', 'thunay-audit-trail-monitor' ),
+			ResourceType::SITE   => __( 'Site', 'thunay-audit-trail-monitor' ),
+			ResourceType::SYSTEM => __( 'System', 'thunay-audit-trail-monitor' ),
 		);
 	}
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\Contracts;
+namespace ThunayAuditTrailMonitor\Application\Contracts;
 
 use DateTimeImmutable;
 

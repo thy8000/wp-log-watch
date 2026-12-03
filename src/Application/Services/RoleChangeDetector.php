@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\Services;
+namespace ThunayAuditTrailMonitor\Application\Services;
 
 /**
  * Compares two snapshots of the WordPress roles option and reports the roles

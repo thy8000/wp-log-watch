@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\Persistence\Database;
+namespace ThunayAuditTrailMonitor\Infrastructure\Persistence\Database;
 
 /**
  * Owns the audit log table schema and its lifecycle (creation/upgrades).
@@ -11,11 +11,11 @@ namespace WPLogWatch\Infrastructure\Persistence\Database;
  */
 final class AuditTableSchema {
 
-	public const OPTION_DB_VERSION = 'wp_log_watch_db_version';
+	public const OPTION_DB_VERSION = 'thunay_audit_trail_db_version';
 
 	public const DB_VERSION = '1.0.0';
 
-	private const TABLE_SUFFIX = 'wp_log_watch_audit_logs';
+	private const TABLE_SUFFIX = 'thunay_audit_trail_logs';
 
 	public static function tableName(): string {
 		global $wpdb;

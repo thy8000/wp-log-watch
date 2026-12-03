@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Presentation\Admin;
+namespace ThunayAuditTrailMonitor\Presentation\Admin;
 
-use WPLogWatch\Infrastructure\WordPress\Capabilities;
-use WPLogWatch\Presentation\Admin\Controllers\AuditLogController;
-use WPLogWatch\Presentation\Admin\Controllers\SettingsController;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Capabilities;
+use ThunayAuditTrailMonitor\Presentation\Admin\Controllers\AuditLogController;
+use ThunayAuditTrailMonitor\Presentation\Admin\Controllers\SettingsController;
 
 /**
  * Registers the admin menu pages and their assets.
  */
 final class AdminMenu {
 
-	private const LIST_HOOK = 'toplevel_page_wp-log-watch';
+	private const LIST_HOOK = 'toplevel_page_thunay-audit-trail-monitor';
 
-	private const SETTINGS_HOOK = 'wp-log-watch_page_wp-log-watch-settings';
+	private const SETTINGS_HOOK = 'thunay-audit-trail-monitor_page_thunay-audit-trail-monitor-settings';
 
 	public function __construct(
 		private readonly AuditLogController $auditLogController,
@@ -30,30 +30,30 @@ final class AdminMenu {
 
 	public function addMenus(): void {
 		add_menu_page(
-			__( 'Audit Log', 'wp-log-watch' ),
-			__( 'WP Log Watch', 'wp-log-watch' ),
+			__( 'Audit Log', 'thunay-audit-trail-monitor' ),
+			__( 'Thunay Audit Trail Monitor', 'thunay-audit-trail-monitor' ),
 			Capabilities::VIEW_LOGS,
-			'wp-log-watch',
+			'thunay-audit-trail-monitor',
 			array( $this->auditLogController, 'render' ),
 			'dashicons-list-view',
 			80,
 		);
 
 		add_submenu_page(
-			'wp-log-watch',
-			__( 'Audit Log', 'wp-log-watch' ),
-			__( 'Audit Log', 'wp-log-watch' ),
+			'thunay-audit-trail-monitor',
+			__( 'Audit Log', 'thunay-audit-trail-monitor' ),
+			__( 'Audit Log', 'thunay-audit-trail-monitor' ),
 			Capabilities::VIEW_LOGS,
-			'wp-log-watch',
+			'thunay-audit-trail-monitor',
 			array( $this->auditLogController, 'render' ),
 		);
 
 		add_submenu_page(
-			'wp-log-watch',
-			__( 'Settings', 'wp-log-watch' ),
-			__( 'Settings', 'wp-log-watch' ),
+			'thunay-audit-trail-monitor',
+			__( 'Settings', 'thunay-audit-trail-monitor' ),
+			__( 'Settings', 'thunay-audit-trail-monitor' ),
 			Capabilities::MANAGE_SETTINGS,
-			'wp-log-watch-settings',
+			'thunay-audit-trail-monitor-settings',
 			array( $this->settingsController, 'render' ),
 		);
 	}
@@ -64,17 +64,17 @@ final class AdminMenu {
 		}
 
 		wp_enqueue_style(
-			'wp-log-watch-admin',
-			plugin_dir_url( WP_LOG_WATCH_FILE ) . 'assets/css/admin.css',
+			'thunay-audit-trail-monitor-admin',
+			plugin_dir_url( THUNAY_AUDIT_TRAIL_MONITOR_FILE ) . 'assets/css/admin.css',
 			array(),
-			WP_LOG_WATCH_VERSION
+			THUNAY_AUDIT_TRAIL_MONITOR_VERSION
 		);
 
 		wp_enqueue_script(
-			'wp-log-watch-admin',
-			plugin_dir_url( WP_LOG_WATCH_FILE ) . 'assets/js/admin.js',
+			'thunay-audit-trail-monitor-admin',
+			plugin_dir_url( THUNAY_AUDIT_TRAIL_MONITOR_FILE ) . 'assets/js/admin.js',
 			array(),
-			WP_LOG_WATCH_VERSION,
+			THUNAY_AUDIT_TRAIL_MONITOR_VERSION,
 			true
 		);
 	}

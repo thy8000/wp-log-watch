@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>WP Log Watch — Checklist de Testes Manuais</title>
+<title>Thunay Audit Trail Monitor — Checklist de Testes Manuais</title>
 <style>
   :root {
     --bg: #f5f6f8;
@@ -109,7 +109,7 @@
 <div class="wrap">
   <header class="app">
     <div class="app__title">
-      <h1>WP Log Watch — Testes Manuais</h1>
+      <h1>Thunay Audit Trail Monitor — Testes Manuais</h1>
       <span class="tag">checklist</span>
     </div>
     <div class="progress-row">
@@ -133,12 +133,12 @@
 </div>
 
 <script>
-const STORAGE_KEY = "wp-log-watch-checklist-v1";
+const STORAGE_KEY = "thunay-audit-trail-monitor-checklist-v1";
 
 const SECTIONS = [
   { title: "0. Preparação", items: [
-    "Ativar o plugin e confirmar que a tabela {prefix}wp_log_watch_audit_logs foi criada.",
-    "Confirmar que o menu WP Log Watch aparece no wp-admin.",
+    "Ativar o plugin e confirmar que a tabela {prefix}thunay_audit_trail_logs foi criada.",
+    "Confirmar que o menu Thunay Audit Trail Monitor aparece no wp-admin.",
     "Confirmar submenus: Audit Log e Settings.",
     "Logar como administrador (recebe as capabilities por padrão)."
   ]},
@@ -234,21 +234,21 @@ const SECTIONS = [
     "Valor inválido → Invalid retention period."
   ]},
   { title: "10. Cron / Retenção", items: [
-    "Evento wp_log_watch_retention agendado.",
-    "Run now (WP Crontrol ou wp cron event run wp_log_watch_retention).",
+    "Evento thunay_audit_trail_retention agendado.",
+    "Run now (WP Crontrol ou wp cron event run thunay_audit_trail_retention).",
     "Retenção = 7 dias → registros antigos apagados.",
     "Retenção = 0 → nada apagado.",
     "Desativar plugin → agendamento removido."
   ]},
   { title: "11. Segurança e Permissões", items: [
     "Editor/Author não vê o menu.",
-    "Acesso direto a admin.php?page=wp-log-watch como editor → wp_die.",
+    "Acesso direto a admin.php?page=thunay-audit-trail-monitor como editor → wp_die.",
     "Acesso a Settings como editor → bloqueado.",
     "Capabilities no role administrator.",
     "Sem ações de escrita na UI (somente leitura)."
   ]},
   { title: "12. REST API (leitura)", items: [
-    "GET /wp-json/wp-log-watch/v1/logs (admin) → lista com paginação.",
+    "GET /wp-json/thunay-audit-trail-monitor/v1/logs (admin) → lista com paginação.",
     "Filtros: event_type, resource_type, actor_id, resource_id, date_from/date_to, orderby/order.",
     "GET .../logs/<id> → detalhe; id inexistente → 404.",
     "Sem autenticação → negado.",
@@ -404,7 +404,7 @@ document.getElementById("btnReset").addEventListener("click", () => {
   }
 });
 document.getElementById("btnCopy").addEventListener("click", () => {
-  const lines = ["# WP Log Watch — Testes Manuais", ""];
+  const lines = ["# Thunay Audit Trail Monitor — Testes Manuais", ""];
   SECTIONS.forEach((section, s) => {
     lines.push("## " + section.title);
     section.items.forEach((text, i) => {

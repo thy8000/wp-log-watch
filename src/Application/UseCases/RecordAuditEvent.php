@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\UseCases;
+namespace ThunayAuditTrailMonitor\Application\UseCases;
 
-use WPLogWatch\Application\Contracts\ClockInterface;
-use WPLogWatch\Application\DTOs\RecordAuditEventInput;
-use WPLogWatch\Application\Services\SensitiveDataFilter;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Application\Contracts\ClockInterface;
+use ThunayAuditTrailMonitor\Application\DTOs\RecordAuditEventInput;
+use ThunayAuditTrailMonitor\Application\Services\SensitiveDataFilter;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
 
 /**
  * Records a single audit event.

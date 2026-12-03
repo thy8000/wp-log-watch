@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress;
 
 /**
  * Provides request-scoped context (origin, IP, user agent) for audit events.

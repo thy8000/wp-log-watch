@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\UseCases;
+namespace ThunayAuditTrailMonitor\Application\UseCases;
 
-use WPLogWatch\Application\Contracts\ClockInterface;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Application\Contracts\ClockInterface;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
 
 /**
  * Deletes audit log entries older than a retention window.

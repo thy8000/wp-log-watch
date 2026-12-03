@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
 use WP_Post;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * Audits post/page lifecycle: creation, updates, status transitions and
@@ -224,6 +224,6 @@ final class PostHooks extends AbstractHook {
 		 * @param bool   $audited   Whether to audit this post type. Default true.
 		 * @param string $post_type The post type name.
 		 */
-		return ! (bool) apply_filters( 'wp_log_watch_audit_post_type', true, $post->post_type );
+		return ! (bool) apply_filters( 'thunay_audit_trail_post_type', true, $post->post_type );
 	}
 }

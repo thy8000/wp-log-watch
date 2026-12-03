@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\DTOs;
+namespace ThunayAuditTrailMonitor\Application\DTOs;
 
-use WPLogWatch\Domain\Queries\AuditLogCriteria;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogCriteria;
 
 /**
  * Input for the "export audit logs" use case.

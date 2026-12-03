@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Application;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Application;
 
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Application\UseCases\DeleteExpiredAuditLogs;
-use WPLogWatch\Tests\Fixtures\FixedClock;
-use WPLogWatch\Tests\Fixtures\InMemoryAuditLogRepository;
+use ThunayAuditTrailMonitor\Application\UseCases\DeleteExpiredAuditLogs;
+use ThunayAuditTrailMonitor\Tests\Fixtures\FixedClock;
+use ThunayAuditTrailMonitor\Tests\Fixtures\InMemoryAuditLogRepository;
 
 final class DeleteExpiredAuditLogsTest extends TestCase
 {

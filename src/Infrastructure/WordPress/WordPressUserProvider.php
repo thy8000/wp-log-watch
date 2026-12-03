@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress;
 
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\ValueObjects\ActorType;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ActorType;
 
 /**
  * Resolves the current actor from the WordPress environment.

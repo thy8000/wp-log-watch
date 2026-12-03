@@ -1,5 +1,5 @@
 {
-	"name": "wp-log-watch/wp-log-watch",
+	"name": "thy8000/thunay-audit-trail-monitor",
 	"description": "Audit log plugin for WordPress.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
@@ -16,12 +16,12 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"WPLogWatch\\": "src/"
+			"ThunayAuditTrailMonitor\\": "src/"
 		}
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"WPLogWatch\\Tests\\": "tests/"
+			"ThunayAuditTrailMonitor\\Tests\\": "tests/"
 		}
 	},
 	"config": {
@@ -34,6 +34,7 @@
 	"scripts": {
 		"test": "phpunit",
 		"lint": "phpcs",
-		"analyse": "phpstan analyse --no-progress --memory-limit=1G"
+		"analyse": "phpstan analyse --no-progress --memory-limit=1G",
+		"build": "php bin/build.php"
 	}
 }

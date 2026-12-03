@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Fixtures;
+namespace ThunayAuditTrailMonitor\Tests\Fixtures;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use WPLogWatch\Application\Contracts\ClockInterface;
+use ThunayAuditTrailMonitor\Application\Contracts\ClockInterface;
 
 final class FixedClock implements ClockInterface
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Domain;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Domain;
 
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Domain\Exceptions\InvalidEventUuidException;
-use WPLogWatch\Domain\ValueObjects\EventUuid;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidEventUuidException;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventUuid;
 
 final class EventUuidTest extends TestCase
 {

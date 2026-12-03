@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\Exceptions;
+namespace ThunayAuditTrailMonitor\Domain\Exceptions;
 
 use RuntimeException;
 

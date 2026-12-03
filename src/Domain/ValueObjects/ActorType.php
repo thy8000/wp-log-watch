@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\ValueObjects;
+namespace ThunayAuditTrailMonitor\Domain\ValueObjects;
 
 /**
  * Represents the kind of actor that originated an audit event.

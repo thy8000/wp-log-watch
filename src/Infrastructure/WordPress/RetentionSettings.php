@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress;
 
 /**
  * Access to the retention policy option.
@@ -11,7 +11,7 @@ namespace WPLogWatch\Infrastructure\WordPress;
  */
 final class RetentionSettings {
 
-	public const OPTION = 'wp_log_watch_retention_days';
+	public const OPTION = 'thunay_audit_trail_retention_days';
 
 	public const DEFAULT_DAYS = 90;
 

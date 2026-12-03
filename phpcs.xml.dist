@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<ruleset name="WP Log Watch">
+<ruleset name="Thunay Audit Trail Monitor">
     <description>
-        Coding standards for the WP Log Watch plugin.
+        Coding standards for the Thunay Audit Trail Monitor plugin.
 
         Security-sensitive rules (escaping, sanitization, prepared SQL, nonces,
         i18n and strict comparisons) are enforced. The naming and doc-comment
@@ -15,7 +15,7 @@
     <arg value="sp"/>
 
     <file>src</file>
-    <file>wp-log-watch.php</file>
+    <file>thunay-audit-trail-monitor.php</file>
     <file>uninstall.php</file>
 
     <rule ref="WordPress">
@@ -50,7 +50,7 @@
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">
-                <element value="wp-log-watch"/>
+                <element value="thunay-audit-trail-monitor"/>
             </property>
         </properties>
     </rule>

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\UseCases;
+namespace ThunayAuditTrailMonitor\Application\UseCases;
 
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
 
 /**
  * Retrieves a single audit log entry.

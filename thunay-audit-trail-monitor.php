@@ -1,15 +1,16 @@
 <?php
 /**
- * Plugin Name:       WP Log Watch
- * Plugin URI:        https://example.com/wp-log-watch
+ * Plugin Name:       Thunay Audit Trail Monitor
+ * Plugin URI:        https://github.com/thy8000/wp-log-watch
  * Description:       Audit log plugin for WordPress. Tracks content, user, system and security events and protects the records against unauthorized access.
  * Version:           0.1.0
  * Requires at least: 6.0
  * Requires PHP:      8.2
- * Author:            WP Log Watch
+ * Author:            Thunay Moreira de Soares
+ * Author URI:        https://github.com/thy8000
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-log-watch
+ * Text Domain:       thunay-audit-trail-monitor
  * Domain Path:       /languages
  */
 
@@ -17,15 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_LOG_WATCH_FILE', __FILE__ );
-define( 'WP_LOG_WATCH_VERSION', '0.1.0' );
+define( 'THUNAY_AUDIT_TRAIL_MONITOR_FILE', __FILE__ );
+define( 'THUNAY_AUDIT_TRAIL_MONITOR_VERSION', '0.1.0' );
 
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor/autoload.php';
 } else {
 	spl_autoload_register(
 		static function ( string $class_name ): void {
-			$prefix = 'WPLogWatch\\';
+			$prefix = 'ThunayAuditTrailMonitor\\';
 
 			if ( ! str_starts_with( $class_name, $prefix ) ) {
 				return;
@@ -41,4 +42,4 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	);
 }
 
-WPLogWatch\Plugin::instance()->boot();
+ThunayAuditTrailMonitor\Plugin::instance()->boot();

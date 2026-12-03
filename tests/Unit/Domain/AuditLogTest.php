@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Domain;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Domain;
 
 use DateTimeImmutable;
 use DateTimeZone;
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\Exceptions\InvalidAuditLogException;
-use WPLogWatch\Domain\Exceptions\InvalidEventUuidException;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidAuditLogException;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidEventUuidException;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 final class AuditLogTest extends TestCase
 {

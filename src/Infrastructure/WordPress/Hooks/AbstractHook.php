@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\WordPress\Hooks;
+namespace ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks;
 
 use Throwable;
-use WPLogWatch\Application\DTOs\RecordAuditEventInput;
-use WPLogWatch\Application\UseCases\RecordAuditEvent;
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
-use WPLogWatch\Infrastructure\Logging\ErrorLogger;
-use WPLogWatch\Infrastructure\WordPress\RequestContext;
-use WPLogWatch\Infrastructure\WordPress\WordPressUserProvider;
+use ThunayAuditTrailMonitor\Application\DTOs\RecordAuditEventInput;
+use ThunayAuditTrailMonitor\Application\UseCases\RecordAuditEvent;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Infrastructure\Logging\ErrorLogger;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\RequestContext;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\WordPressUserProvider;
 
 /**
  * Base class for WordPress hook adapters: turns raw WordPress hooks into domain

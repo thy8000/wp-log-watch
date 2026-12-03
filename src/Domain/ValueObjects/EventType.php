@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\ValueObjects;
+namespace ThunayAuditTrailMonitor\Domain\ValueObjects;
 
-use WPLogWatch\Domain\Exceptions\InvalidEventTypeException;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidEventTypeException;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are developer-facing and are never rendered.
 
 /**
  * Identifies the semantic kind of an audit event (e.g. "post.updated").

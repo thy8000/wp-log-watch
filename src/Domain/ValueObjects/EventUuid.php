@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\ValueObjects;
+namespace ThunayAuditTrailMonitor\Domain\ValueObjects;
 
-use WPLogWatch\Domain\Exceptions\InvalidEventUuidException;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidEventUuidException;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are developer-facing and are never rendered.
 
 /**
  * A RFC 4122 version 4 UUID that uniquely identifies a single audit entry.

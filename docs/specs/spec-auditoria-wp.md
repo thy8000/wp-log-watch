@@ -129,7 +129,7 @@ wp-audit/
 
 Utilizar tabelas próprias, em vez de Custom Post Types ou opções do WordPress.
 
-Criar uma tabela principal: wp_log_watch_audit_logs com a seguinte estrutura:
+Criar uma tabela principal: thunay_audit_trail_logs com a seguinte estrutura:
 
 Campo	           Tipo	               Descrição
 id	               BIGINT	           Identificador

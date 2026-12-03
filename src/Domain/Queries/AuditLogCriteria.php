@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\Queries;
+namespace ThunayAuditTrailMonitor\Domain\Queries;
 
 use DateTimeImmutable;
-use WPLogWatch\Domain\Exceptions\InvalidAuditLogException;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidAuditLogException;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are developer-facing and are never rendered.
 
 /**
  * Immutable, validated filter/pagination criteria for querying audit logs.

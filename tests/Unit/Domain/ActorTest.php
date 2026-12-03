@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Domain;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Domain;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Domain\Entities\Actor;
-use WPLogWatch\Domain\ValueObjects\ActorType;
+use ThunayAuditTrailMonitor\Domain\Entities\Actor;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ActorType;
 
 final class ActorTest extends TestCase
 {

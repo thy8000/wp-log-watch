@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Fixtures;
+namespace ThunayAuditTrailMonitor\Tests\Fixtures;
 
 use DateTimeImmutable;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\Queries\AuditLogCriteria;
-use WPLogWatch\Domain\Queries\AuditLogSearchResult;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogCriteria;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogSearchResult;
 
 /**
  * In-memory repository used by application tests. It lets assertions inspect

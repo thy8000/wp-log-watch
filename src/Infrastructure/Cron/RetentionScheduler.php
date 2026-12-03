@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Infrastructure\Cron;
+namespace ThunayAuditTrailMonitor\Infrastructure\Cron;
 
-use WPLogWatch\Application\UseCases\DeleteExpiredAuditLogs;
-use WPLogWatch\Infrastructure\Logging\ErrorLogger;
-use WPLogWatch\Infrastructure\WordPress\RetentionSettings;
+use ThunayAuditTrailMonitor\Application\UseCases\DeleteExpiredAuditLogs;
+use ThunayAuditTrailMonitor\Infrastructure\Logging\ErrorLogger;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\RetentionSettings;
 
 /**
  * Schedules and executes the retention cleanup job via WP-Cron.
  */
 final class RetentionScheduler {
 
-	public const HOOK = 'wp_log_watch_retention';
+	public const HOOK = 'thunay_audit_trail_retention';
 
 	public function __construct(
 		private readonly DeleteExpiredAuditLogs $deleteExpiredAuditLogs,

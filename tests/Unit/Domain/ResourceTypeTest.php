@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Tests\Unit\Domain;
+namespace ThunayAuditTrailMonitor\Tests\Unit\Domain;
 
 use PHPUnit\Framework\TestCase;
-use WPLogWatch\Domain\Exceptions\InvalidResourceTypeException;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidResourceTypeException;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 final class ResourceTypeTest extends TestCase
 {

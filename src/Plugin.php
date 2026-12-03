@@ -2,39 +2,39 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch;
+namespace ThunayAuditTrailMonitor;
 
-use WPLogWatch\Application\Contracts\ClockInterface;
-use WPLogWatch\Application\Services\RoleChangeDetector;
-use WPLogWatch\Application\Services\SensitiveDataFilter;
-use WPLogWatch\Application\UseCases\DeleteExpiredAuditLogs;
-use WPLogWatch\Application\UseCases\ExportAuditLogs;
-use WPLogWatch\Application\UseCases\GetAuditLog;
-use WPLogWatch\Application\UseCases\RecordAuditEvent;
-use WPLogWatch\Application\UseCases\SearchAuditLogs;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Infrastructure\Cron\RetentionScheduler;
-use WPLogWatch\Infrastructure\Logging\ErrorLogger;
-use WPLogWatch\Infrastructure\Persistence\Database\AuditTableSchema;
-use WPLogWatch\Infrastructure\Persistence\WordPressAuditLogRepository;
-use WPLogWatch\Infrastructure\WordPress\Capabilities;
-use WPLogWatch\Infrastructure\WordPress\RequestContext;
-use WPLogWatch\Infrastructure\WordPress\RetentionSettings;
-use WPLogWatch\Infrastructure\WordPress\WordPressClock;
-use WPLogWatch\Infrastructure\WordPress\WordPressUserProvider;
-use WPLogWatch\Infrastructure\WordPress\Hooks\PluginHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\PostHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\PostMetaHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\RegistrationHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\RoleHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\TermHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\ThemeHooks;
-use WPLogWatch\Infrastructure\WordPress\Hooks\UserHooks;
-use WPLogWatch\Presentation\Admin\AdminMenu;
-use WPLogWatch\Presentation\Admin\Controllers\AuditLogController;
-use WPLogWatch\Presentation\Admin\Controllers\SettingsController;
-use WPLogWatch\Presentation\Rest\AuditLogController as RestAuditLogController;
-use WPLogWatch\Shared\Container\Container;
+use ThunayAuditTrailMonitor\Application\Contracts\ClockInterface;
+use ThunayAuditTrailMonitor\Application\Services\RoleChangeDetector;
+use ThunayAuditTrailMonitor\Application\Services\SensitiveDataFilter;
+use ThunayAuditTrailMonitor\Application\UseCases\DeleteExpiredAuditLogs;
+use ThunayAuditTrailMonitor\Application\UseCases\ExportAuditLogs;
+use ThunayAuditTrailMonitor\Application\UseCases\GetAuditLog;
+use ThunayAuditTrailMonitor\Application\UseCases\RecordAuditEvent;
+use ThunayAuditTrailMonitor\Application\UseCases\SearchAuditLogs;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Infrastructure\Cron\RetentionScheduler;
+use ThunayAuditTrailMonitor\Infrastructure\Logging\ErrorLogger;
+use ThunayAuditTrailMonitor\Infrastructure\Persistence\Database\AuditTableSchema;
+use ThunayAuditTrailMonitor\Infrastructure\Persistence\WordPressAuditLogRepository;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Capabilities;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\RequestContext;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\RetentionSettings;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\WordPressClock;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\WordPressUserProvider;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\PluginHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\PostHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\PostMetaHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\RegistrationHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\RoleHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\TermHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\ThemeHooks;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Hooks\UserHooks;
+use ThunayAuditTrailMonitor\Presentation\Admin\AdminMenu;
+use ThunayAuditTrailMonitor\Presentation\Admin\Controllers\AuditLogController;
+use ThunayAuditTrailMonitor\Presentation\Admin\Controllers\SettingsController;
+use ThunayAuditTrailMonitor\Presentation\Rest\AuditLogController as RestAuditLogController;
+use ThunayAuditTrailMonitor\Shared\Container\Container;
 
 /**
  * Composition root: builds the service container and wires the plugin together.
@@ -59,11 +59,10 @@ final class Plugin {
 	}
 
 	public function boot(): void {
-		register_activation_hook( WP_LOG_WATCH_FILE, array( $this, 'activate' ) );
-		register_deactivation_hook( WP_LOG_WATCH_FILE, array( $this, 'deactivate' ) );
+		register_activation_hook( THUNAY_AUDIT_TRAIL_MONITOR_FILE, array( $this, 'activate' ) );
+		register_deactivation_hook( THUNAY_AUDIT_TRAIL_MONITOR_FILE, array( $this, 'deactivate' ) );
 
 		$this->register();
-		$this->loadTextdomain();
 		$this->scheduleUpgrades();
 	}
 
@@ -228,19 +227,6 @@ final class Plugin {
 			'admin_init',
 			static function (): void {
 				AuditTableSchema::maybeUpgrade();
-			}
-		);
-	}
-
-	private function loadTextdomain(): void {
-		add_action(
-			'init',
-			static function (): void {
-				load_plugin_textdomain(
-					'wp-log-watch',
-					false,
-					dirname( plugin_basename( WP_LOG_WATCH_FILE ) ) . '/languages'
-				);
 			}
 		);
 	}

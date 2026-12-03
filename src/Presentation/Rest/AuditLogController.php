@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Presentation\Rest;
+namespace ThunayAuditTrailMonitor\Presentation\Rest;
 
 use DateTimeImmutable;
 use DateTimeZone;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use WPLogWatch\Application\DTOs\SearchAuditLogsInput;
-use WPLogWatch\Application\UseCases\GetAuditLog;
-use WPLogWatch\Application\UseCases\SearchAuditLogs;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
-use WPLogWatch\Infrastructure\WordPress\Capabilities;
+use ThunayAuditTrailMonitor\Application\DTOs\SearchAuditLogsInput;
+use ThunayAuditTrailMonitor\Application\UseCases\GetAuditLog;
+use ThunayAuditTrailMonitor\Application\UseCases\SearchAuditLogs;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Infrastructure\WordPress\Capabilities;
 
 /**
  * Read-only REST API for the audit log.
  */
 final class AuditLogController {
 
-	private const NAMESPACE = 'wp-log-watch/v1';
+	private const NAMESPACE = 'thunay-audit-trail-monitor/v1';
 
 	public function __construct(
 		private readonly SearchAuditLogs $searchAuditLogs,
@@ -93,7 +93,7 @@ final class AuditLogController {
 			return new WP_REST_Response(
 				array(
 					'code'    => 'rest_audit_log_not_found',
-					'message' => __( 'Audit log entry not found.', 'wp-log-watch' ),
+					'message' => __( 'Audit log entry not found.', 'thunay-audit-trail-monitor' ),
 					'data'    => array( 'status' => 404 ),
 				),
 				404

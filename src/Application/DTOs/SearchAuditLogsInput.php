@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\DTOs;
+namespace ThunayAuditTrailMonitor\Application\DTOs;
 
 use DateTimeImmutable;
-use WPLogWatch\Domain\Queries\AuditLogCriteria;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogCriteria;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * Input for the "search audit logs" use case.

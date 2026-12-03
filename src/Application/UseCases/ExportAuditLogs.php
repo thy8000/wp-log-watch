@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\UseCases;
+namespace ThunayAuditTrailMonitor\Application\UseCases;
 
-use WPLogWatch\Application\DTOs\ExportAuditLogsInput;
-use WPLogWatch\Application\DTOs\ExportResult;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Domain\Entities\AuditLog;
-use WPLogWatch\Domain\Queries\AuditLogCriteria;
+use ThunayAuditTrailMonitor\Application\DTOs\ExportAuditLogsInput;
+use ThunayAuditTrailMonitor\Application\DTOs\ExportResult;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogCriteria;
 
 /**
  * Exports the audit log as CSV or JSON.
@@ -107,14 +107,16 @@ final class ExportAuditLogs {
 			return new ExportResult( '', $this->filename( 'csv' ), 'text/csv; charset=utf-8' );
 		}
 
-		fputcsv( $stream, self::header() );
+		fputcsv( $stream, self::header(), ',', '"', '' );
 
 		foreach ( $items as $log ) {
 			$row             = self::toArray( $log );
 			$row['metadata'] = (string) json_encode( $row['metadata'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			$row['actor']    = (string) json_encode( $row['actor'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			$row['resource'] = (string) json_encode( $row['resource'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-			fputcsv( $stream, $row );
+
+			// Neutralizes spreadsheet formulas in attacker-controlled values.
+			fputcsv( $stream, array_map( array( self::class, 'escapeCsvFormula' ), $row ), ',', '"', '' );
 		}
 
 		rewind( $stream );
@@ -129,6 +131,26 @@ final class ExportAuditLogs {
 	}
 
 	// phpcs:enable WordPress.WP.AlternativeFunctions
+
+	/**
+	 * Prevents spreadsheet applications from evaluating a cell as a formula.
+	 *
+	 * A leading apostrophe is the standard mitigation: Excel, LibreOffice and
+	 * Google Sheets then treat the rest of the cell as literal text. Values
+	 * such as the user agent, description and metadata are attacker-controlled
+	 * and must never be interpreted by a spreadsheet.
+	 *
+	 * @param int|string|null $value
+	 */
+	private static function escapeCsvFormula( int|string|null $value ): string {
+		$value = (string) $value;
+
+		if ( $value !== '' && in_array( $value[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+			return "'" . $value;
+		}
+
+		return $value;
+	}
 
 	/**
 	 * @return string[]
@@ -173,6 +195,6 @@ final class ExportAuditLogs {
 	}
 
 	private function filename( string $extension ): string {
-		return sprintf( 'wp-log-watch-%s.%s', gmdate( 'Y-m-d-His' ), $extension );
+		return sprintf( 'thunay-audit-trail-monitor-%s.%s', gmdate( 'Y-m-d-His' ), $extension );
 	}
 }

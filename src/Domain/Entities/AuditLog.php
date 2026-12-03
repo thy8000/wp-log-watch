@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Domain\Entities;
+namespace ThunayAuditTrailMonitor\Domain\Entities;
 
 use DateTimeImmutable;
-use WPLogWatch\Domain\Exceptions\InvalidAuditLogException;
-use WPLogWatch\Domain\ValueObjects\EventType;
-use WPLogWatch\Domain\ValueObjects\EventUuid;
-use WPLogWatch\Domain\ValueObjects\ResourceType;
+use ThunayAuditTrailMonitor\Domain\Exceptions\InvalidAuditLogException;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventType;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\EventUuid;
+use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
 
 /**
  * The core audit entity: an immutable record of "who did what, to which

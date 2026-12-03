@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WPLogWatch\Application\UseCases;
+namespace ThunayAuditTrailMonitor\Application\UseCases;
 
-use WPLogWatch\Application\DTOs\SearchAuditLogsInput;
-use WPLogWatch\Domain\Contracts\AuditLogRepositoryInterface;
-use WPLogWatch\Domain\Queries\AuditLogSearchResult;
+use ThunayAuditTrailMonitor\Application\DTOs\SearchAuditLogsInput;
+use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
+use ThunayAuditTrailMonitor\Domain\Queries\AuditLogSearchResult;
 
 /**
  * Searches audit logs with filters and pagination.

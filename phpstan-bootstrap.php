@@ -16,10 +16,10 @@ if (!defined('HOUR_IN_SECONDS')) {
     define('HOUR_IN_SECONDS', 3600);
 }
 
-if (!defined('WP_LOG_WATCH_FILE')) {
-    define('WP_LOG_WATCH_FILE', __DIR__ . '/wp-log-watch.php');
+if (!defined('THUNAY_AUDIT_TRAIL_MONITOR_FILE')) {
+    define('THUNAY_AUDIT_TRAIL_MONITOR_FILE', __DIR__ . '/thunay-audit-trail-monitor.php');
 }
 
-if (!defined('WP_LOG_WATCH_VERSION')) {
-    define('WP_LOG_WATCH_VERSION', '0.1.0');
+if (!defined('THUNAY_AUDIT_TRAIL_MONITOR_VERSION')) {
+    define('THUNAY_AUDIT_TRAIL_MONITOR_VERSION', '0.1.0');
 }
