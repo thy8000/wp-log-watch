@@ -1,0 +1,455 @@
+# Copyright (C) 2026 Thunay Moreira de Soares
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T21:30:58+01:00\n"
+"Project-Id-Version: Thunay Audit Trail Monitor 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thunay-audit-trail-monitor\n"
+"X-Domain: thunay-audit-trail-monitor\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: thunay-audit-trail-monitor.php:3
+#: src/Presentation/Admin/AdminMenu.php:34
+msgid "Thunay Audit Trail Monitor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: thunay-audit-trail-monitor.php:4
+msgid "https://github.com/thy8000/wp-log-watch"
+msgstr ""
+
+#. Description of the plugin
+#: thunay-audit-trail-monitor.php:5
+msgid "Audit log plugin for WordPress. Tracks content, user, system and security events and protects the records against unauthorized access."
+msgstr ""
+
+#. Author of the plugin
+#: thunay-audit-trail-monitor.php:9
+msgid "Thunay Moreira de Soares"
+msgstr ""
+
+#. Author URI of the plugin
+#: thunay-audit-trail-monitor.php:10
+msgid "https://github.com/thy8000"
+msgstr ""
+
+#: src/Presentation/Admin/AdminMenu.php:33
+#: src/Presentation/Admin/AdminMenu.php:44
+#: src/Presentation/Admin/AdminMenu.php:45
+#: src/Presentation/Admin/Views/audit-log.php:20
+msgid "Audit Log"
+msgstr ""
+
+#: src/Presentation/Admin/AdminMenu.php:53
+#: src/Presentation/Admin/AdminMenu.php:54
+msgid "Settings"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:37
+msgid "You are not allowed to view the audit log."
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:75
+#: src/Presentation/Rest/AuditLogController.php:96
+msgid "Audit log entry not found."
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:83
+msgid "You are not allowed to export the audit log."
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:244
+msgid "Post created"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:245
+msgid "Post updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:246
+msgid "Post published"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:247
+msgid "Post unpublished"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:248
+msgid "Post trashed"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:249
+msgid "Post restored"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:250
+msgid "Post deleted"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:251
+msgid "Post meta added"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:252
+msgid "Post meta updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:253
+msgid "Post meta deleted"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:254
+msgid "Term created"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:255
+msgid "Term updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:256
+msgid "Term deleted"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:257
+msgid "User created"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:258
+msgid "User updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:259
+msgid "User deleted"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:260
+msgid "User login"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:261
+msgid "User logout"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:262
+msgid "Login failed"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:263
+msgid "User role changed"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:264
+msgid "Role created"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:265
+msgid "Role updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:266
+msgid "Role deleted"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:267
+msgid "Plugin activated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:268
+msgid "Plugin deactivated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:269
+msgid "Plugin installed"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:270
+msgid "Plugin updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:271
+msgid "Plugin deleted"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:272
+msgid "Theme activated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:273
+msgid "Theme installed"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:274
+msgid "Theme updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:275
+msgid "WordPress updated"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:276
+msgid "Custom post type registered"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:277
+msgid "Custom post type unregistered"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:278
+msgid "Custom taxonomy registered"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:279
+msgid "Custom taxonomy unregistered"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:288
+msgid "Post"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:289
+msgid "Page"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:290
+#: src/Presentation/Admin/Views/audit-log.php:60
+msgid "User"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:291
+msgid "Role"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:292
+msgid "Term"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:293
+msgid "Plugin"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:294
+msgid "Theme"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:295
+msgid "Site"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/AuditLogController.php:296
+msgid "System"
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/SettingsController.php:22
+msgid "You are not allowed to manage Thunay Audit Trail Monitor settings."
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/SettingsController.php:35
+msgid "Settings saved."
+msgstr ""
+
+#: src/Presentation/Admin/Controllers/SettingsController.php:37
+msgid "Invalid retention period."
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:28
+msgid "Audit Log Entry"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:29
+msgid "Back to list"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:34
+#: src/Presentation/Admin/Views/audit-log.php:115
+msgid "ID"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:38
+msgid "Event UUID"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:42
+#: src/Presentation/Admin/Views/audit-log.php:116
+msgid "Date"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:46
+#: src/Presentation/Admin/Views/audit-log.php:72
+#: src/Presentation/Admin/Views/audit-log.php:118
+msgid "Event"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:50
+#: src/Presentation/Admin/Views/audit-log.php:117
+msgid "Actor"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:57
+#: src/Presentation/Admin/Views/audit-log.php:84
+#: src/Presentation/Admin/Views/audit-log.php:119
+msgid "Resource"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:66
+#: src/Presentation/Admin/Views/audit-log.php:120
+msgid "Description"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:71
+msgid "Context"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:76
+msgid "IP address"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:80
+msgid "User agent"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:96
+msgid "Granted"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:96
+msgid "Not granted"
+msgstr ""
+
+#. translators: 1: author display name, 2: author user ID.
+#: src/Presentation/Admin/Views/audit-log-detail.php:111
+#, php-format
+msgid "%1$s (ID: %2$d)"
+msgstr ""
+
+#. translators: %d: author user ID.
+#: src/Presentation/Admin/Views/audit-log-detail.php:115
+#, php-format
+msgid "ID: %d"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:123
+msgid "Changes"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:127
+msgid "Field"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:128
+msgid "Before"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:129
+msgid "After"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log-detail.php:149
+msgid "Metadata"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:42
+msgid "Export CSV"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:43
+msgid "Export JSON"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:50
+msgid "From"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:55
+msgid "To"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:62
+msgid "All users"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:74
+msgid "All events"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:86
+msgid "All resources"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:96
+msgid "Resource ID"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:101
+msgid "Search"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:105
+msgid "Filter"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:107
+msgid "Reset"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:121
+msgid "IP"
+msgstr ""
+
+#: src/Presentation/Admin/Views/audit-log.php:127
+msgid "No audit entries found."
+msgstr ""
+
+#. translators: %s: total number of entries.
+#: src/Presentation/Admin/Views/audit-log.php:171
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Presentation/Admin/Views/settings.php:18
+msgid "Keep forever"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:19
+msgid "7 days"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:20
+msgid "30 days"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:21
+msgid "90 days"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:22
+msgid "180 days"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:23
+msgid "1 year"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:27
+msgid "Thunay Audit Trail Monitor Settings"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:48
+msgid "Retention period"
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:59
+msgid "Audit entries older than this period are removed automatically by a daily scheduled job."
+msgstr ""
+
+#: src/Presentation/Admin/Views/settings.php:68
+msgid "Save Changes"
+msgstr ""

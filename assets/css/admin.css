@@ -1,0 +1,52 @@
+.thunay-audit-trail-monitor__filters {
+	margin: 1em 0;
+	padding: 1em;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.thunay-audit-trail-monitor__filters-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+	align-items: flex-end;
+}
+
+.thunay-audit-trail-monitor__filters-row label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.thunay-audit-trail-monitor__filters-row label span {
+	font-weight: 600;
+	font-size: 12px;
+}
+
+.thunay-audit-trail-monitor__table .column-id {
+	width: 64px;
+}
+
+.thunay-audit-trail-monitor__table .column-ip {
+	width: 130px;
+}
+
+.thunay-audit-trail-monitor__table .column-description {
+	word-break: break-word;
+}
+
+.thunay-audit-trail-monitor__detail th,
+.thunay-audit-trail-monitor__changes th {
+	width: 180px;
+}
+
+.thunay-audit-trail-monitor__json {
+	margin: 0;
+	padding: 1em;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+}

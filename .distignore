@@ -1,0 +1,29 @@
+# Version control and editor tooling
+.git
+.github
+.gitignore
+.idea
+.vscode
+opencode.json
+
+# Development-only files
+bin
+tests
+docs
+vendor
+.wordpress-org
+.phpunit.cache
+phpunit.xml.dist
+phpcs.xml.dist
+phpstan.neon
+phpstan-bootstrap.php
+composer.json
+composer.lock
+AGENTS.md
+escopo.md
+escopo-2.md
+todo.md
+.distignore
+
+# Build output
+build
