@@ -39,12 +39,6 @@ final class AuditLogController {
 
 		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : 'list';
 
-		if ( $action === 'export' ) {
-			$this->handleExport();
-
-			return;
-		}
-
 		if ( $action === 'view' ) {
 			$this->renderDetail( isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0 );
 
@@ -52,6 +46,23 @@ final class AuditLogController {
 		}
 
 		$this->renderList();
+	}
+
+	/**
+	 * Handles the export before the admin page starts rendering.
+	 *
+	 * The download headers and the file content must be sent before any
+	 * admin output, otherwise WordPress has already emitted the page and the
+	 * browser renders the audit data as part of the admin screen.
+	 */
+	public function maybeHandleExport(): void {
+		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+
+		if ( $action !== 'export' ) {
+			return;
+		}
+
+		$this->handleExport();
 	}
 
 	private function renderList(): void {
@@ -83,6 +94,10 @@ final class AuditLogController {
 			wp_die( esc_html__( 'You are not allowed to export the audit log.', 'thunay-audit-trail-monitor' ) );
 		}
 
+		if ( headers_sent() ) {
+			wp_die( esc_html__( 'The export could not be generated because the page has already started rendering.', 'thunay-audit-trail-monitor' ) );
+		}
+
 		check_admin_referer( 'thunay_audit_trail_export', '_wpnonce' );
 
 		$format = isset( $_GET['format'] ) && $_GET['format'] === 'json'
@@ -98,7 +113,7 @@ final class AuditLogController {
 		header( 'Content-Disposition: attachment; filename="' . $result->filename . '"' );
 		header( 'Content-Length: ' . strlen( $result->content ) );
 
-		echo $result->content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV/JSON download.
+		echo $result->content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV/JSON file download: escaping would corrupt the data, and the response is sent before any admin output.
 
 		exit;
 	}

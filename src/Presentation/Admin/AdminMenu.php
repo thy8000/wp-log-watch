@@ -26,6 +26,7 @@ final class AdminMenu {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'addMenus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueueAssets' ) );
+		add_action( 'load-' . self::LIST_HOOK, array( $this->auditLogController, 'maybeHandleExport' ) );
 	}
 
 	public function addMenus(): void {
