@@ -70,8 +70,9 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 		[$where, $args] = $this->buildWhere( $criteria );
 		$whereSql       = $where === '' ? '' : 'WHERE ' . $where;
 
-		$countSql = "SELECT COUNT(*) FROM {$table} {$whereSql}";
-		$total    = (int) $wpdb->get_var( $wpdb->prepare( $countSql, ...$args ) );
+		$countSql   = "SELECT COUNT(*) FROM {$table} {$whereSql}";
+		$countQuery = $args === array() ? $countSql : $wpdb->prepare( $countSql, ...$args );
+		$total      = (int) $wpdb->get_var( $countQuery );
 
 		$orderBy = $criteria->orderBy();
 		$order   = $criteria->orderDirection();
