@@ -18,9 +18,13 @@ delete_option( 'thunay_audit_trail_registered_taxonomies' );
 
 wp_clear_scheduled_hook( 'thunay_audit_trail_retention' );
 
-$thunay_audit_trail_administrator = get_role( 'administrator' );
+$thunay_audit_trail_role_names = array_keys( wp_roles()->roles );
 
-if ( $thunay_audit_trail_administrator instanceof WP_Role ) {
-	$thunay_audit_trail_administrator->remove_cap( 'view_thunay_audit_trail_logs' );
-	$thunay_audit_trail_administrator->remove_cap( 'manage_thunay_audit_trail_settings' );
+foreach ( $thunay_audit_trail_role_names as $thunay_audit_trail_role_name ) {
+	$thunay_audit_trail_role = get_role( (string) $thunay_audit_trail_role_name );
+
+	if ( $thunay_audit_trail_role instanceof WP_Role ) {
+		$thunay_audit_trail_role->remove_cap( 'view_thunay_audit_trail_logs' );
+		$thunay_audit_trail_role->remove_cap( 'manage_thunay_audit_trail_settings' );
+	}
 }

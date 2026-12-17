@@ -14,7 +14,7 @@ use ThunayAuditTrailMonitor\Domain\ValueObjects\ResourceType;
  */
 final class PostHooks extends AbstractHook {
 
-	private const IGNORED_POST_TYPES = array(
+	public const IGNORED_POST_TYPES = array(
 		'revision',
 		'attachment',
 		'nav_menu_item',
@@ -209,13 +209,12 @@ final class PostHooks extends AbstractHook {
 		);
 	}
 
-	private function shouldSkip( WP_Post $post ): bool {
-		if ( wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
-			return true;
-		}
-
-		if ( in_array( $post->post_type, self::IGNORED_POST_TYPES, true ) ) {
-			return true;
+	/**
+	 * Whether events for a given post type should be audited.
+	 */
+	public static function isPostTypeAudited( string $postType ): bool {
+		if ( in_array( $postType, self::IGNORED_POST_TYPES, true ) ) {
+			return false;
 		}
 
 		/**
@@ -224,6 +223,14 @@ final class PostHooks extends AbstractHook {
 		 * @param bool   $audited   Whether to audit this post type. Default true.
 		 * @param string $post_type The post type name.
 		 */
-		return ! (bool) apply_filters( 'thunay_audit_trail_post_type', true, $post->post_type );
+		return (bool) apply_filters( 'thunay_audit_trail_post_type', true, $postType );
+	}
+
+	private function shouldSkip( WP_Post $post ): bool {
+		if ( wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
+			return true;
+		}
+
+		return ! self::isPostTypeAudited( $post->post_type );
 	}
 }

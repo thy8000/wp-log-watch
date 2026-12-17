@@ -42,22 +42,28 @@ final class RequestContext {
 	}
 
 	public function ipAddress(): ?string {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : null;
+		$ip = $this->serverValue( 'REMOTE_ADDR' );
 
-		if ( ! is_string( $ip ) || $ip === '' ) {
+		if ( $ip === null || filter_var( $ip, FILTER_VALIDATE_IP ) === false ) {
 			return null;
 		}
 
-		return filter_var( $ip, FILTER_VALIDATE_IP ) !== false ? $ip : null;
+		return $ip;
 	}
 
 	public function userAgent(): ?string {
-		$userAgent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : null;
+		$userAgent = $this->serverValue( 'HTTP_USER_AGENT' );
 
-		if ( ! is_string( $userAgent ) || $userAgent === '' ) {
+		return $userAgent === null ? null : mb_substr( $userAgent, 0, 512 );
+	}
+
+	private function serverValue( string $key ): ?string {
+		if ( ! isset( $_SERVER[ $key ] ) || ! is_string( $_SERVER[ $key ] ) ) {
 			return null;
 		}
 
-		return mb_substr( $userAgent, 0, 512 );
+		$value = sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) );
+
+		return $value === '' ? null : $value;
 	}
 }

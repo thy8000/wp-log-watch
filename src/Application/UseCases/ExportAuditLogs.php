@@ -145,7 +145,7 @@ final class ExportAuditLogs {
 	private static function escapeCsvFormula( int|string|null $value ): string {
 		$value = (string) $value;
 
-		if ( $value !== '' && in_array( $value[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+		if ( $value !== '' && in_array( $value[0], array( '=', '+', '-', '@', "\t", "\r", "\n" ), true ) ) {
 			return "'" . $value;
 		}
 

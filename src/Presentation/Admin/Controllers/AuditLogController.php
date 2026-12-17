@@ -37,10 +37,10 @@ final class AuditLogController {
 			wp_die( esc_html__( 'You are not allowed to view the audit log.', 'thunay-audit-trail-monitor' ) );
 		}
 
-		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : 'list';
+		$action = strtolower( $this->stringParam( 'action' ) );
 
 		if ( $action === 'view' ) {
-			$this->renderDetail( isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0 );
+			$this->renderDetail( $this->optionalAbsIntParam( 'id' ) ?? 0 );
 
 			return;
 		}
@@ -56,9 +56,7 @@ final class AuditLogController {
 	 * browser renders the audit data as part of the admin screen.
 	 */
 	public function maybeHandleExport(): void {
-		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
-
-		if ( $action !== 'export' ) {
+		if ( strtolower( $this->stringParam( 'action' ) ) !== 'export' ) {
 			return;
 		}
 
@@ -100,7 +98,7 @@ final class AuditLogController {
 
 		check_admin_referer( 'thunay_audit_trail_export', '_wpnonce' );
 
-		$format = isset( $_GET['format'] ) && $_GET['format'] === 'json'
+		$format = $this->stringParam( 'format' ) === ExportAuditLogsInput::FORMAT_JSON
 			? ExportAuditLogsInput::FORMAT_JSON
 			: ExportAuditLogsInput::FORMAT_CSV;
 
@@ -112,6 +110,7 @@ final class AuditLogController {
 		header( 'Content-Type: ' . $result->contentType );
 		header( 'Content-Disposition: attachment; filename="' . $result->filename . '"' );
 		header( 'Content-Length: ' . strlen( $result->content ) );
+		header( 'X-Content-Type-Options: nosniff' );
 
 		echo $result->content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV/JSON file download: escaping would corrupt the data, and the response is sent before any admin output.
 
@@ -119,24 +118,29 @@ final class AuditLogController {
 	}
 
 	private function buildInputFromRequest(): SearchAuditLogsInput {
-		$dateFrom     = $this->parseDate( isset( $_GET['date_from'] ) ? sanitize_text_field( wp_unslash( $_GET['date_from'] ) ) : '', false );
-		$dateTo       = $this->parseDate( isset( $_GET['date_to'] ) ? sanitize_text_field( wp_unslash( $_GET['date_to'] ) ) : '', true );
-		$actorId      = isset( $_GET['actor_id'] ) ? absint( $_GET['actor_id'] ) : 0;
-		$eventType    = $this->parseEventType( isset( $_GET['event_type'] ) ? sanitize_text_field( wp_unslash( $_GET['event_type'] ) ) : '' );
-		$resourceType = $this->parseResourceType( isset( $_GET['resource_type'] ) ? sanitize_text_field( wp_unslash( $_GET['resource_type'] ) ) : '' );
-		$resourceId   = isset( $_GET['resource_id'] ) ? absint( $_GET['resource_id'] ) : 0;
-		$search       = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-		$page         = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		$dateFrom     = $this->parseDate( $this->stringParam( 'date_from' ), false );
+		$dateTo       = $this->parseDate( $this->stringParam( 'date_to' ), true );
+		$actorId      = $this->optionalAbsIntParam( 'actor_id' );
+		$eventType    = $this->parseEventType( $this->stringParam( 'event_type' ) );
+		$resourceType = $this->parseResourceType( $this->stringParam( 'resource_type' ) );
+		$resourceId   = $this->optionalAbsIntParam( 'resource_id' );
+		$search       = $this->stringParam( 's' );
+		$page         = $this->optionalAbsIntParam( 'paged' );
+
+		if ( $search !== '' ) {
+			// Keep the criteria within its documented limit instead of failing the screen.
+			$search = mb_substr( $search, 0, 255 );
+		}
 
 		return new SearchAuditLogsInput(
 			dateFrom: $dateFrom,
 			dateTo: $dateTo,
-			actorId: $actorId > 0 ? $actorId : null,
+			actorId: $actorId !== null && $actorId > 0 ? $actorId : null,
 			eventType: $eventType,
 			resourceType: $resourceType,
-			resourceId: $resourceId > 0 ? $resourceId : null,
+			resourceId: $resourceId !== null && $resourceId > 0 ? $resourceId : null,
 			search: $search !== '' ? $search : null,
-			page: $page,
+			page: max( 1, $page ?? 1 ),
 			perPage: self::PER_PAGE,
 		);
 	}
@@ -240,15 +244,34 @@ final class AuditLogController {
 	 * @return array<string, string>
 	 */
 	private function currentFilters(): array {
+		$actorId    = $this->optionalAbsIntParam( 'actor_id' );
+		$resourceId = $this->optionalAbsIntParam( 'resource_id' );
+
 		return array(
-			'date_from'     => isset( $_GET['date_from'] ) ? sanitize_text_field( wp_unslash( $_GET['date_from'] ) ) : '',
-			'date_to'       => isset( $_GET['date_to'] ) ? sanitize_text_field( wp_unslash( $_GET['date_to'] ) ) : '',
-			'actor_id'      => isset( $_GET['actor_id'] ) ? (string) absint( $_GET['actor_id'] ) : '',
-			'event_type'    => isset( $_GET['event_type'] ) ? sanitize_text_field( wp_unslash( $_GET['event_type'] ) ) : '',
-			'resource_type' => isset( $_GET['resource_type'] ) ? sanitize_text_field( wp_unslash( $_GET['resource_type'] ) ) : '',
-			'resource_id'   => isset( $_GET['resource_id'] ) ? (string) absint( $_GET['resource_id'] ) : '',
-			's'             => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
+			'date_from'     => $this->stringParam( 'date_from' ),
+			'date_to'       => $this->stringParam( 'date_to' ),
+			'actor_id'      => $actorId !== null ? (string) $actorId : '',
+			'event_type'    => $this->stringParam( 'event_type' ),
+			'resource_type' => $this->stringParam( 'resource_type' ),
+			'resource_id'   => $resourceId !== null ? (string) $resourceId : '',
+			's'             => $this->stringParam( 's' ),
 		);
+	}
+
+	private function stringParam( string $key ): string {
+		if ( ! isset( $_GET[ $key ] ) || ! is_string( $_GET[ $key ] ) ) {
+			return '';
+		}
+
+		return sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+	}
+
+	private function optionalAbsIntParam( string $key ): ?int {
+		if ( ! isset( $_GET[ $key ] ) || ! is_string( $_GET[ $key ] ) ) {
+			return null;
+		}
+
+		return absint( wp_unslash( $_GET[ $key ] ) );
 	}
 
 	/**

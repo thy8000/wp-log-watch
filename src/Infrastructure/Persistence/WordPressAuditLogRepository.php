@@ -6,6 +6,7 @@ namespace ThunayAuditTrailMonitor\Infrastructure\Persistence;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use RuntimeException;
 use ThunayAuditTrailMonitor\Domain\Contracts\AuditLogRepositoryInterface;
 use ThunayAuditTrailMonitor\Domain\Entities\Actor;
 use ThunayAuditTrailMonitor\Domain\Entities\AuditLog;
@@ -29,14 +30,22 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 	public function save( AuditLog $log ): void {
 		global $wpdb;
 
-		$wpdb->insert(
+		$result = $wpdb->insert(
 			AuditTableSchema::tableName(),
 			$this->toDatabaseRow( $log ),
 			$this->formats()
 		);
+
+		if ( $result === false ) {
+			throw new RuntimeException( 'Failed to persist audit log entry.' );
+		}
 	}
 
 	public function findById( int $id ): ?AuditLog {
+		if ( $id <= 0 ) {
+			return null;
+		}
+
 		global $wpdb;
 
 		$sql = $wpdb->prepare(
@@ -50,6 +59,10 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 	}
 
 	public function findByUuid( string $uuid ): ?AuditLog {
+		if ( $uuid === '' ) {
+			return null;
+		}
+
 		global $wpdb;
 
 		$sql = $wpdb->prepare(
@@ -73,6 +86,10 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 		$countSql   = "SELECT COUNT(*) FROM {$table} {$whereSql}";
 		$countQuery = $args === array() ? $countSql : $wpdb->prepare( $countSql, ...$args );
 		$total      = (int) $wpdb->get_var( $countQuery );
+
+		if ( $total === 0 || $criteria->offset() >= $total ) {
+			return new AuditLogSearchResult( array(), $total, $criteria->page(), $criteria->perPage() );
+		}
 
 		$orderBy = $criteria->orderBy();
 		$order   = $criteria->orderDirection();
@@ -129,6 +146,9 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 	 * @return array<string, mixed>
 	 */
 	private function toDatabaseRow( AuditLog $log ): array {
+		$encodedMetadata = wp_json_encode( $log->metadata(), JSON_INVALID_UTF8_SUBSTITUTE );
+		$encodedMetadata = is_string( $encodedMetadata ) ? $encodedMetadata : '{}';
+
 		return array(
 			'event_uuid'    => $log->eventUuid(),
 			'actor_id'      => $log->actor()->id(),
@@ -136,7 +156,7 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 			'resource_type' => $log->resourceType()->value(),
 			'resource_id'   => $log->resourceId(),
 			'description'   => $log->description(),
-			'metadata'      => wp_json_encode( $log->metadata() ),
+			'metadata'      => $encodedMetadata,
 			'ip_address'    => $log->ipAddress(),
 			'user_agent'    => $log->userAgent(),
 			'created_at'    => $log->createdAt()->format( 'Y-m-d H:i:s' ),
@@ -235,15 +255,7 @@ final class WordPressAuditLogRepository implements AuditLogRepositoryInterface {
 	}
 
 	private function parseActorType( ?string $value ): ActorType {
-		$cases = ActorType::cases();
-
-		foreach ( $cases as $case ) {
-			if ( $case->value === $value ) {
-				return $case;
-			}
-		}
-
-		return ActorType::User;
+		return ActorType::tryFrom( (string) $value ) ?? ActorType::User;
 	}
 
 	// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared

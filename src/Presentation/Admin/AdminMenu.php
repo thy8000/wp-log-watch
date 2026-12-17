@@ -71,6 +71,11 @@ final class AdminMenu {
 			THUNAY_AUDIT_TRAIL_MONITOR_VERSION
 		);
 
+		// The settings screen only renders a plain form; no script needed there.
+		if ( $hook !== self::LIST_HOOK ) {
+			return;
+		}
+
 		wp_enqueue_script(
 			'thunay-audit-trail-monitor-admin',
 			plugin_dir_url( THUNAY_AUDIT_TRAIL_MONITOR_FILE ) . 'assets/js/admin.js',

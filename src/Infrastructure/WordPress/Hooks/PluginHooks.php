@@ -35,11 +35,13 @@ final class PluginHooks extends AbstractHook {
 	 * @param array<string, mixed> $hookExtra
 	 */
 	public function onUpgrade( \WP_Upgrader $upgrader, array $hookExtra ): void {
-		$action = isset( $hookExtra['action'] ) ? (string) $hookExtra['action'] : '';
-		$type   = isset( $hookExtra['type'] ) ? (string) $hookExtra['type'] : '';
+		$action = isset( $hookExtra['action'] ) && is_string( $hookExtra['action'] ) ? $hookExtra['action'] : '';
+		$type   = isset( $hookExtra['type'] ) && is_string( $hookExtra['type'] ) ? $hookExtra['type'] : '';
 
 		if ( $action === 'update' && $type === 'core' ) {
-			$version = isset( $hookExtra['version'] ) ? (string) $hookExtra['version'] : get_bloginfo( 'version' );
+			$version = isset( $hookExtra['version'] ) && is_string( $hookExtra['version'] )
+				? $hookExtra['version']
+				: (string) get_bloginfo( 'version' );
 
 			$this->record(
 				EventType::fromString( EventType::SYSTEM_CORE_UPDATED ),
@@ -56,12 +58,10 @@ final class PluginHooks extends AbstractHook {
 			return;
 		}
 
-		$items    = isset( $hookExtra['plugins'] ) ? (array) $hookExtra['plugins'] : (array) ( $hookExtra['themes'] ?? array() );
+		$items    = $this->extractUpgradeItems( $hookExtra, $type );
 		$isUpdate = $action === 'update';
 
 		foreach ( $items as $item ) {
-			$item = (string) $item;
-
 			if ( $type === 'plugin' ) {
 				$eventType = $isUpdate ? EventType::PLUGIN_UPDATED : EventType::PLUGIN_INSTALLED;
 				$this->recordPluginEvent( EventType::fromString( $eventType ), $item, $isUpdate ? 'updated' : 'installed' );
@@ -70,6 +70,38 @@ final class PluginHooks extends AbstractHook {
 				$this->recordThemeEvent( EventType::fromString( $eventType ), $item, $isUpdate ? 'updated' : 'installed' );
 			}
 		}
+	}
+
+	/**
+	 * Accepts both bulk-upgrade payloads ("plugins"/"themes") and the singular
+	 * keys used by single-plugin or single-theme upgrades.
+	 *
+	 * @param array<string, mixed> $hookExtra
+	 *
+	 * @return list<string>
+	 */
+	private function extractUpgradeItems( array $hookExtra, string $type ): array {
+		$plural   = $type === 'plugin' ? 'plugins' : 'themes';
+		$singular = $type === 'plugin' ? 'plugin' : 'theme';
+		$raw      = $hookExtra[ $plural ] ?? $hookExtra[ $singular ] ?? array();
+
+		if ( is_string( $raw ) ) {
+			$raw = array( $raw );
+		}
+
+		if ( ! is_array( $raw ) ) {
+			return array();
+		}
+
+		$items = array();
+
+		foreach ( $raw as $item ) {
+			if ( is_string( $item ) && $item !== '' ) {
+				$items[] = $item;
+			}
+		}
+
+		return $items;
 	}
 
 	private function recordPluginEvent( EventType $eventType, string $plugin, string $verb ): void {

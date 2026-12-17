@@ -13,7 +13,7 @@ final class AuditTableSchema {
 
 	public const OPTION_DB_VERSION = 'thunay_audit_trail_db_version';
 
-	public const DB_VERSION = '1.0.0';
+	public const DB_VERSION = '1.1.0';
 
 	private const TABLE_SUFFIX = 'thunay_audit_trail_logs';
 
@@ -45,9 +45,9 @@ final class AuditTableSchema {
             created_at DATETIME NOT NULL,
             PRIMARY KEY  (id),
             UNIQUE KEY event_uuid (event_uuid),
-            KEY actor_id (actor_id),
-            KEY event_type (event_type),
-            KEY resource (resource_type, resource_id),
+            KEY actor_created_at (actor_id, created_at),
+            KEY event_created_at (event_type, created_at),
+            KEY resource_created_at (resource_type, resource_id, created_at),
             KEY created_at (created_at)
         ) {$charsetCollate};";
 

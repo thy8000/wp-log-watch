@@ -28,7 +28,10 @@ final class SettingsController {
 		if ( isset( $_POST['thunay_audit_trail_save'] ) ) {
 			check_admin_referer( 'thunay_audit_trail_settings', '_wpnonce' );
 
-			$days = isset( $_POST['retention_days'] ) ? absint( $_POST['retention_days'] ) : 0;
+			$rawDays = isset( $_POST['retention_days'] ) && is_string( $_POST['retention_days'] )
+				? sanitize_text_field( wp_unslash( $_POST['retention_days'] ) )
+				: '';
+			$days    = ctype_digit( $rawDays ) ? (int) $rawDays : -1;
 
 			if ( in_array( $days, RetentionSettings::ALLOWED_DAYS, true ) ) {
 				$this->retentionSettings->update( $days );

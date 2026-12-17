@@ -150,6 +150,7 @@ final class AuditLogController {
 			'search'        => array(
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',
+				'validate_callback' => array( $this, 'validateSearch' ),
 			),
 			'orderby'       => array(
 				'type'    => 'string',
@@ -192,6 +193,13 @@ final class AuditLogController {
 		} catch ( \Throwable ) {
 			return false;
 		}
+	}
+
+	/**
+	 * @param mixed $value
+	 */
+	public function validateSearch( $value, WP_REST_Request $request, string $param ): bool {
+		return is_string( $value ) && mb_strlen( $value ) <= 255;
 	}
 
 	/**

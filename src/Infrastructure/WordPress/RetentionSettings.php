@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ThunayAuditTrailMonitor\Infrastructure\WordPress;
 
+use InvalidArgumentException;
+
 /**
  * Access to the retention policy option.
  *
@@ -18,10 +20,18 @@ final class RetentionSettings {
 	public const ALLOWED_DAYS = array( 0, 7, 30, 90, 180, 365 );
 
 	public function days(): int {
-		return (int) get_option( self::OPTION, self::DEFAULT_DAYS );
+		$days = (int) get_option( self::OPTION, self::DEFAULT_DAYS );
+
+		// Ignore tampered or legacy values instead of deleting an arbitrary window.
+		return in_array( $days, self::ALLOWED_DAYS, true ) ? $days : self::DEFAULT_DAYS;
 	}
 
 	public function update( int $days ): void {
-		update_option( self::OPTION, $days );
+		if ( ! in_array( $days, self::ALLOWED_DAYS, true ) ) {
+			throw new InvalidArgumentException( 'Invalid retention period.' );
+		}
+
+		// Settings are only needed in admin and during the retention job.
+		update_option( self::OPTION, $days, false );
 	}
 }

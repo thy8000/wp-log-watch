@@ -3,7 +3,7 @@
  * Plugin Name:       Thunay Audit Trail Monitor
  * Plugin URI:        https://github.com/thy8000/wp-log-watch
  * Description:       Audit log plugin for WordPress. Tracks content, user, system and security events and protects the records against unauthorized access.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.0
  * Requires PHP:      8.2
  * Author:            Thunay Moreira de Soares
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'THUNAY_AUDIT_TRAIL_MONITOR_FILE', __FILE__ );
-define( 'THUNAY_AUDIT_TRAIL_MONITOR_VERSION', '0.1.0' );
+define( 'THUNAY_AUDIT_TRAIL_MONITOR_VERSION', '0.1.1' );
 
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor/autoload.php';

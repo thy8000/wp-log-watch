@@ -27,6 +27,7 @@ final class ExportAuditLogsTest extends TestCase
         yield 'plus' => ['+'];
         yield 'minus' => ['-'];
         yield 'at' => ['@'];
+        yield 'newline' => ["\n"];
     }
 
     #[DataProvider('dangerousCharacters')]

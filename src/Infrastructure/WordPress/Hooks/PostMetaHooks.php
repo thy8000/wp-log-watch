@@ -64,6 +64,10 @@ final class PostMetaHooks extends AbstractHook {
 			return;
 		}
 
+		if ( ! PostHooks::isPostTypeAudited( $post->post_type ) ) {
+			return;
+		}
+
 		$eventType = match ( $operation ) {
 			'added' => EventType::POST_META_ADDED,
 			'deleted' => EventType::POST_META_DELETED,

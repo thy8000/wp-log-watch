@@ -4,7 +4,7 @@ Tags: audit log, activity log, security, user activity, audit trail
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,10 +85,20 @@ Administrators receive the `view_thunay_audit_trail_logs` and `manage_thunay_aud
 
 == Changelog ==
 
+= 0.1.1 =
+* Hardened input validation in admin screens and REST API.
+* Added composite database indexes for faster filtered queries.
+* Prevented role capabilities from being left behind on uninstall.
+* Improved single plugin/theme upgrade detection.
+* Reduced unnecessary queries, asset loading and autoloaded options.
+
 = 0.1.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.1.1 =
+Security, performance and reliability fixes. Update recommended.
 
 = 0.1.0 =
 Initial release.
