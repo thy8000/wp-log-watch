@@ -145,6 +145,28 @@ composer build     # Build the production ZIP in build/
 Unit tests for the Domain and Application layers run without a WordPress
 installation.
 
+## Deploy to WordPress.org
+
+Pushing a version tag (for example `v0.1.1`) triggers the
+`.github/workflows/deploy.yml` workflow, which validates the version in the
+plugin header and `readme.txt` and deploys the release to the WordPress.org
+plugin SVN repository.
+
+Before the first deployment, add these repository secrets under
+*Settings > Secrets and variables > Actions*:
+
+- `SVN_USERNAME` — your WordPress.org username.
+- `SVN_PASSWORD` — your WordPress.org password or application password.
+
+The workflow uses the `.distignore` rules to exclude development files and
+uploads `.wordpress-org` as the plugin `assets` directory. To publish a new
+release:
+
+```sh
+git tag v0.1.1
+git push origin v0.1.1
+```
+
 ## License
 
 GPL-2.0-or-later. See [LICENSE](LICENSE).
